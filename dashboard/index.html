@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">◎</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what their launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<nav class="controls">
+  <div class="tabs" id="tabs">
+    <button data-view="board" class="active">Board</button>
+    <button data-view="categories">Categories</button>
+    <button data-view="live">Already trading</button>
+  </div>
+  <input id="search" type="search" placeholder="Search protocols…">
+  <select id="category"><option value="">All categories</option></select>
+  <label class="check"><input type="checkbox" id="watchonly"> Watchlist only</label>
+  <label class="check"><input type="checkbox" id="earlyonly"> Early finds (below $50M)</label>
+  <select id="sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="change">Sort: 7-day change</option>
+    <option value="score">Sort: opportunity score</option>
+    <option value="age">Sort: track record</option>
+  </select>
+</nav>
+
+<main id="main">
+  <section class="board-wrap">
+    <table id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Implied value</th><th>Score</th><th class="num">Flags</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="categories" class="hidden"></div>
+    <div id="live" class="hidden"></div>
+  </section>
+  <aside id="detail"><p class="hint">Select a protocol to see its valuation breakdown, risk flags and farm plan.</p></aside>
+</main>
+
+<footer>
+  <h2>How the values are derived</h2>
+  <div id="method"></div>
+  <p class="fineprint">Data: the sealed DefiLlama snapshot named above. A protocol listed here records no token in that data — that is not proof it has none. Implied values are this radar's own model output, not a prediction that any token will be issued.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
